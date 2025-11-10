@@ -1,0 +1,352 @@
+/* Base Styles */
+body {
+    background: linear-gradient(135deg, #f0fff4, #ffffff);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #1e3d32;
+    padding-top: 50px;
+}
+
+/* Navbar */
+.navbar {
+    background-color: #ffffff;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    padding: 5px 0;
+}
+
+.navbar-brand {
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: #28a745 !important; /* Primary green */
+    display: flex;
+    align-items: center;
+}
+
+.navbar-brand i {
+    margin-right: 8px;
+    color: #ffc107; /* Accent yellow */
+    font-size: 1.8rem;
+}
+
+.nav-link {
+    color: #495057 !important;
+    font-weight: 500;
+    margin: 0 10px;
+    position: relative;
+}
+
+.nav-link:after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -5px;
+    left: 50%;
+    background-color: #28a745;
+    transition: all 0.3s ease;
+}
+
+.nav-link:hover:after {
+    width: 80%;
+    left: 10%;
+}
+
+.nav-link:hover {
+    color: #28a745 !important;
+}
+
+/* Buttons */
+.btn-login,
+.btn-register {
+    padding: 8px 25px;
+    border-radius: 50px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-login {
+    background-color: transparent;
+    border: 2px solid #28a745;
+    color: #28a745;
+}
+
+.btn-login:hover {
+    background-color: #28a745;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(40, 167, 69, 0.3);
+}
+
+.btn-register {
+    background-color: #28a745;
+    border: none;
+    color: white;
+}
+
+.btn-register:hover {
+    background-color: #218838;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(40, 167, 69, 0.4);
+}
+
+/* Register Container */
+.register-container {
+    max-width: 750px;
+    margin: 30px auto 30px;
+    padding: 40px;
+    background: #ffffff;
+    border-radius: 15px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+}
+
+.register-container:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+}
+
+/* Heading */
+h1 {
+    color: #1e3d32;
+    font-weight: 700;
+    margin-bottom: 30px;
+}
+
+/* Tabs */
+.nav-pills .nav-link {
+    font-weight: 500;
+    padding: 12px 25px;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+    color: #495057;
+}
+
+.nav-pills .nav-link.active {
+    background-color: #28a745;
+    color: white;
+    box-shadow: 0 4px 10px rgba(40, 167, 69, 0.2);
+}
+
+/* Forms */
+.form-card {
+    padding: 20px 0;
+}
+
+.form-label {
+    font-weight: 500;
+    color: #1e3d32;
+}
+
+input.form-control,
+select.form-select {
+    border-radius: 10px;
+    border: 1px solid #ced4da;
+    transition: all 0.3s ease;
+}
+
+input.form-control:focus,
+select.form-select:focus {
+    border-color: #28a745;
+    box-shadow: 0 0 8px rgba(40, 167, 69, 0.2);
+}
+
+.btn-primary {
+    background-color: #28a745;
+    border: none;
+    border-radius: 50px;
+    font-weight: 600;
+    padding: 10px 25px;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-color: #218838;
+    box-shadow: 0 6px 15px rgba(40, 167, 69, 0.3);
+}
+
+/* Form Check */
+.form-check-label {
+    font-size: 0.95rem;
+    color: #495057;
+}
+
+/* Map Styles */
+.map {
+    height: 250px;
+    width: 100%;
+    border-radius: 10px;
+    border: 1px solid #ced4da;
+}
+
+.location-display {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+    color: #495057;
+}
+
+.location-display i {
+    color: #28a745;
+}
+
+/* Locate Button */
+.btn-locate {
+    background-color: #e9f7ef;
+    border: 1px solid #28a745;
+    color: #28a745;
+    font-weight: 500;
+}
+
+.btn-locate:hover {
+    background-color: #28a745;
+    color: white;
+    box-shadow: 0 4px 8px rgba(40, 167, 69, 0.3);
+}
+.chatbot-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #28a745;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: bold;
+    z-index: 9999;
+}
+
+.chatbot-popup {
+    display: none;
+    position: fixed;
+    bottom: 80px;
+    right: 20px;
+    width: 320px;
+    max-height: 450px;
+    background: white;
+    border: 2px solid #28a745;
+    border-radius: 10px;
+    flex-direction: column;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    z-index: 9999;
+    overflow: hidden;
+    display: flex;
+}
+
+.chatbot-header {
+    background-color: #28a745;
+    color: white;
+    padding: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.close-chat {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.chatbot-body {
+    flex: 1;
+    padding: 10px;
+    overflow-y: auto;
+    background-color: #f9f9f9;
+}
+
+.chatbot-input {
+    display: flex;
+    border-top: 1px solid #ccc;
+}
+
+#userInput {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    outline: none;
+}
+
+#sendBtn {
+    background-color: #28a745;
+    border: none;
+    color: white;
+    padding: 0 20px;
+    cursor: pointer;
+}
+.user-message {
+    text-align: right;
+    margin: 5px 0;
+}
+.bot-message {
+    text-align: left;
+    margin: 5px 0;
+}
+/* Footer */
+footer {
+    background-color: #1e3d32; /* Dark green like index page */
+    color: white;
+    padding: 60px 0 20px;
+}
+
+.footer-logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+}
+
+.footer-logo i {
+    margin-right: 8px;
+    color: #ffc107;
+    font-size: 2rem;
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-links li {
+    margin-bottom: 12px;
+}
+
+.footer-links a {
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: #ffc107;
+    transform: translateX(5px);
+}
+
+.social-icons a {
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    text-align: center;
+    line-height: 40px;
+    margin-right: 10px;
+    color: white;
+    transition: all 0.3s ease;
+}
+
+.social-icons a:hover {
+    background-color: #28a745;
+    transform: translateY(-3px);
+}
+
+.copyright {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+    color: rgba(255, 255, 255, 0.7);
+}

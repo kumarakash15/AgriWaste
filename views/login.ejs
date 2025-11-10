@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - AgriWaste Connect</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/style/login.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#"><i class="bi bi-recycle"></i>AgriWaste Connect</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item ms-2" id="loginNavItem">
+                        <a href="/login" class="btn btn-login">Login</a>
+                    </li>
+                    <li class="nav-item ms-2" id="registerNavItem">
+                        <a href="/register" class="btn btn-register">Register</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container login-container">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="card login-card shadow-lg p-4">
+                    <h2 class="text-center mb-4">Login to Your Account</h2>
+
+                    <!-- Tabs -->
+                    <ul class="nav nav-pills mb-4 justify-content-center" id="loginTab" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="farmer-tab" data-bs-toggle="pill"
+                                data-bs-target="#farmer-login" type="button" role="tab">Login as Farmer</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="buyer-tab" data-bs-toggle="pill" data-bs-target="#buyer-login"
+                                type="button" role="tab">Login as Buyer</button>
+                        </li>
+                    </ul>
+
+                    <!-- Tab Content -->
+                    <div class="tab-content" id="loginTabContent">
+                        <!-- Farmer Login -->
+                        <div class="tab-pane fade show active" id="farmer-login" role="tabpanel">
+                            <form id="farmerLoginForm" action="/login/farmer" method="POST">
+                                <div class="mb-3">
+                                    <label for="farmerEmail" class="form-label">E-mail</label>
+                                    <input type="email" class="form-control" id="farmerEmail" name="email"
+                                        placeholder="Enter your E-mail" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="farmerPassword" class="form-label">Password</label>
+                                    <input type="password" class="form-control" id="farmerPassword" name="password"
+                                        placeholder="Enter your password" required>
+                                </div>
+                                <div class="mb-3 form-check">
+                                    <input type="checkbox" class="form-check-input" id="farmerRemember">
+                                    <label class="form-check-label" for="farmerRemember">Remember me</label>
+                                </div>
+                                <button type="submit" class="btn btn-primary w-100">Login</button>
+                                <div class="text-center mt-3">
+                                    <a href="#" class="text-decoration-none">Forgot Password?</a>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Buyer Login -->
+                        <div class="tab-pane fade" id="buyer-login" role="tabpanel">
+                            <form id="buyerLoginForm" action="/login/buyer" method="POST">
+                                <div class="mb-3">
+                                    <label for="buyerEmail" class="form-label">Email</label>
+                                    <input type="email" class="form-control" id="buyerEmail" name="email"
+                                        placeholder="Enter your email" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="buyerPassword" class="form-label">Password</label>
+                                    <input type="password" class="form-control" id="buyerPassword" name="password"
+                                        placeholder="Enter your password" required>
+                                </div>
+                                <div class="mb-3 form-check">
+                                    <input type="checkbox" class="form-check-input" id="buyerRemember">
+                                    <label class="form-check-label" for="buyerRemember">Remember me</label>
+                                </div>
+                                <button type="submit" class="btn btn-primary w-100">Login</button>
+                                <div class="text-center mt-3">
+                                    <a href="#" class="text-decoration-none">Forgot Password?</a>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <p class="text-center mt-4">Don't have an account? <a href="/register"
+                            class="text-decoration-none">Register</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- ----------------- Chatbot Button ----------------- -->
+        <button id="chatbotButton" class="chatbot-btn">
+            Chat with AgriBot
+        </button>
+        <!-- ----------------- Chatbot Popup ----------------- -->
+        <div id="chatbotPopup" class="chatbot-popup">
+            <div class="chatbot-header">
+                <h4>AgriBot 🤖</h4>
+                <button id="closeChat" class="close-chat">&times;</button>
+            </div>
+            <div id="chatBody" class="chatbot-body">
+                <p class="bot-message"><strong>AgriBot:</strong> Hello 👋 How can I help you today?</p>
+            </div>
+            <div class="chatbot-input">
+                <input type="text" id="userInput" placeholder="Type your message..." />
+                <button id="sendBtn">Send</button>
+            </div>
+        </div>
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="footer-logo">
+                        <i class="bi bi-recycle"></i>AgriWaste Connect
+                    </div>
+                    <p>Transforming agricultural waste into valuable resources for a sustainable future.</p>
+                    <div class="social-icons mt-3">
+                        <a href="#"><i class="bi bi-facebook"></i></a>
+                        <a href="#"><i class="bi bi-twitter"></i></a>
+                        <a href="#"><i class="bi bi-instagram"></i></a>
+                        <a href="#"><i class="bi bi-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <h5>Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#how-it-works">How It Works</a></li>
+                        <li><a href="#testimonials">Testimonials</a></li>
+                        <li><a href="#">Pricing</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-2">
+                    <h5>Resources</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Case Studies</a></li>
+                        <li><a href="#">FAQs</a></li>
+                        <li><a href="#">Support</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5>Contact Us</h5>
+                    <ul class="footer-links">
+                        <li><i class="bi bi-geo-alt"></i> 123 Green Street, Eco City, 12345</li>
+                        <li><i class="bi bi-telephone"></i> +91 9876543210</li>
+                        <li><i class="bi bi-envelope"></i> info@agriwasteconnect.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 TechVortex. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
